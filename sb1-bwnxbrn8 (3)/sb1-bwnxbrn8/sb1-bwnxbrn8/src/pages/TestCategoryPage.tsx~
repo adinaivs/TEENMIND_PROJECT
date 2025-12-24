@@ -1,0 +1,17 @@
+// src/pages/TestCategoryPage.tsx
+import React from 'react';
+import { useParams } from 'react-router-dom';
+
+export const TestCategoryPage: React.FC = () => {
+  const { categoryId } = useParams();
+
+  return (
+    <div className="pt-20 px-4 md:px-8 max-w-3xl mx-auto">
+      <h1 className="text-3xl font-bold mb-6 text-center">Тесты категории: {categoryId}</h1>
+      <p className="text-neutral-600 text-center">
+        Здесь будет список тестов для категории <strong>{categoryId}</strong>.
+        Страница в разработке.
+      </p>
+    </div>
+  );
+};

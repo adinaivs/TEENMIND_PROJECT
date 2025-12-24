@@ -1,0 +1,7 @@
+const API_BASE = import.meta.env.VITE_API_BASE; // берётся из .env
+
+export const fetchHello = async () => {
+  const res = await fetch(`${API_BASE}/api/hello`);
+  const data = await res.json();
+  return data;
+};

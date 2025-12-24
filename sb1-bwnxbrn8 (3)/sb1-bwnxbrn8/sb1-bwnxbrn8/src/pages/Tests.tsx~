@@ -1,0 +1,70 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { User, Heart, Brain, Eye, Users, Target, Smile } from 'lucide-react';
+
+const categories = [
+  {
+    id: 'personality',
+    title: 'Личностные тесты',
+    icon: <User size={28} />,
+    description: 'Тип личности, характер, темперамент',
+  },
+  {
+    id: 'emotions',
+    title: 'Эмоциональное состояние',
+    icon: <Heart size={28} />,
+    description: 'Депрессия, тревожность, стресс',
+  },
+  {
+    id: 'cognitive',
+    title: 'Когнитивные способности',
+    icon: <Brain size={28} />,
+    description: 'Память, логика, IQ, мышление',
+  },
+  {
+    id: 'projective',
+    title: 'Проективные тесты',
+    icon: <Eye size={28} />,
+    description: 'Роршах, рисунки, ассоциации',
+  },
+  {
+    id: 'social',
+    title: 'Межличностные тесты',
+    icon: <Users size={28} />,
+    description: 'Общение, самооценка, конфликты',
+  },
+  {
+    id: 'motivation',
+    title: 'Мотивация и профориентация',
+    icon: <Target size={28} />,
+    description: 'Цели, стремления, карьера',
+  },
+  {
+    id: 'teen',
+    title: 'Для подростков',
+    icon: <Smile size={28} />,
+    description: 'Адаптировано под возраст',
+  },
+];
+
+export const Tests: React.FC = () => {
+  return (
+    <div className="pt-20 pb-10 px-4 max-w-5xl mx-auto">
+      <h1 className="text-3xl font-bold mb-8 text-center">Психологические тесты</h1>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {categories.map((cat) => (
+          <Link to={`/tests/${cat.id}`} key={cat.id} className="card p-6 hover:shadow-lg transition">
+            <div className="flex items-center mb-4">
+              <div className="w-12 h-12 bg-primary-light rounded-full flex items-center justify-center mr-4">
+                {cat.icon}
+              </div>
+              <h2 className="text-xl font-semibold">{cat.title}</h2>
+            </div>
+            <p className="text-neutral-600">{cat.description}</p>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+};
